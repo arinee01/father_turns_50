@@ -2,25 +2,26 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 // Здесь можно заменить аудио. Файл должен лежать в public/audio.
-const audioSrc = '/audio/Иван Кучин - Багульник.mp3';
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const audioSrc = asset('audio/Иван Кучин - Багульник.mp3');
 
 // Здесь можно заменить главное первое фото папы.
-const openingPhoto = '/images/dad-child.png';
+const openingPhoto = asset('images/dad-child.png');
 
 // Здесь меняются первые три фото и реплики маленького семейного сюжета.
 const storyScenes = [
   {
-    image: '/images/mom-child.png',
+    image: asset('images/mom-child.png'),
     label: 'Детская фотография папы',
     text: 'Интересно, кто же будет моей женой?',
   },
   {
-    image: '/images/family-1.png',
+    image: asset('images/family-1.png'),
     label: 'Детская фотография дочи',
     text: 'Я буду',
   },
   {
-    image: '/images/memory-7.png',
+    image: asset('images/memory-7.png'),
     label: 'Детская фотография мамы',
     text: 'Нет, я буду!',
   },
@@ -28,16 +29,16 @@ const storyScenes = [
 
 // Здесь можно заменить детские фото детей и подписи.
 const kidsPhotos = [
-  { image: '/images/family-4.png', caption: 'Первые улыбки' },
-  { image: '/images/kids-3.png', caption: 'Первые наши кадры' },
-  { image: '/images/kids-1.png', caption: 'Маленькие моменты' },
-  { image: '/images/daughter-child.png', caption: 'Детство рядом с тобой' },
-  { image: '/images/family-3.png', caption: 'Маленькие мы' },
-  { image: '/images/kids-2.png', caption: 'Детские воспоминания', orientation: 'landscape' },
-  { image: '/images/memory-1.png', caption: 'Папина радость' },
-  { image: '/images/memory-6.png', caption: 'Рядом с тобой' },
-  { image: '/images/memory-5.png', caption: 'Самые родные дни' },
-  { image: '/images/memory-2.png', caption: 'Тёплые моменты', orientation: 'landscape' },
+  { image: asset('images/family-4.png'), caption: 'Первые улыбки' },
+  { image: asset('images/kids-3.png'), caption: 'Первые наши кадры' },
+  { image: asset('images/kids-1.png'), caption: 'Маленькие моменты' },
+  { image: asset('images/daughter-child.png'), caption: 'Детство рядом с тобой' },
+  { image: asset('images/family-3.png'), caption: 'Маленькие мы' },
+  { image: asset('images/kids-2.png'), caption: 'Детские воспоминания', orientation: 'landscape' },
+  { image: asset('images/memory-1.png'), caption: 'Папина радость' },
+  { image: asset('images/memory-6.png'), caption: 'Рядом с тобой' },
+  { image: asset('images/memory-5.png'), caption: 'Самые родные дни' },
+  { image: asset('images/memory-2.png'), caption: 'Тёплые моменты', orientation: 'landscape' },
 ];
 
 // Здесь можно редактировать карточки с маленькими "спасибо".
@@ -260,7 +261,7 @@ function ThenAndNowTransition() {
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.img
-          src="/images/family-2.png"
+          src={asset('images/family-2.png')}
           alt="Взрослый папа"
           className="then-now-photo"
           initial={{ scale: 1.06, opacity: 0 }}
@@ -288,7 +289,7 @@ function ThenAndNowTransition() {
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.img
-          src="/images/memory-4.png"
+          src={asset('images/memory-4.png')}
           alt="Детская фотография папы"
           className="then-now-photo"
           initial={{ scale: 1.12, opacity: 0 }}
